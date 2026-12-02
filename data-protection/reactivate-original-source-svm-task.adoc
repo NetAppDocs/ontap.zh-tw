@@ -2,7 +2,7 @@
 permalink: data-protection/reactivate-original-source-svm-task.html 
 sidebar: sidebar 
 keywords: reactivate, original, source, svm, quick resync, resynchronize, reverse resync 
-summary: 當您不再需要從目的地提供資料時、可以重新建立來源SVM與目的地SVM之間的原始資料保護關係。此程序與磁碟區複寫程序大致相同、但有一項例外。在重新啟動來源SVM之前、您必須先停止目的地SVM。 
+summary: 當您不再需要從目的地提供資料時，請重新啟動原始來源 SVM，以重新建立其與目的地 SVM 的資料保護關係。 
 ---
 = 重新啟動原始 ONTAP SnapMirror 來源 SVM
 :allow-uri-read: 
@@ -14,13 +14,13 @@ summary: 當您不再需要從目的地提供資料時、可以重新建立來�
 當您不再需要從目的地提供資料時、可以重新建立來源SVM與目的地SVM之間的原始資料保護關係。此程序與磁碟區複寫程序大致相同、但有一項例外。在重新啟動來源SVM之前、您必須先停止目的地SVM。
 
 .開始之前
-* 如果在從目的地 Volume 提供資料時增加了該 Volume 的大小，請在重新啟動來源 Volume 之前，手動增加原始來源 Volume 的 max-autosize，以確保其能夠充分成長。
+* 如果您在從目的地 Volume 提供資料時增加了其大小，請在重新啟動來源 Volume 之前，手動增加原始來源 Volume 上的 max-autosize，以確保其能夠充分成長。
 
 
 link:destination-volume-grows-automatically-concept.html["當目的地Volume自動成長時"]
 
 
-WARNING: 為避免資料遺失，請在重新啟動原始來源之前暫停用戶端應用程式。當目的地 SVM 停止執行時，用戶端應用程式會經歷 I/O 中斷，直到來源 SVM 重新啟動為止。
+WARNING: 為避免資料遺失，請在重新啟動原始來源之前暫停用戶端應用程式。當目的地 SVM 停止執行時，用戶端應用程式將出現 I/O 中斷，直到來源 SVM 重新啟動為止。
 
 .關於這項工作
 從 ONTAP 9.11.1 開始，在執行 SVM DR 關係的反向重新同步時，您可以透過使用 CLI `-quick-resync true` 選項搭配 `snapmirror resync` 命令，縮短災難恢復演練期間的重新同步時間。快速重新同步可繞過資料倉儲的重新建置和還原作業，從而縮短恢復至生產環境所需的時間。在link:https://docs.netapp.com/us-en/ontap-cli/snapmirror-resync.html["指令參考資料ONTAP"^]中深入瞭解 `snapmirror resync`。
@@ -136,7 +136,7 @@ cluster_src::> snapmirror resync -source-path svm_backup: -destination-path svm1
 vserver stop -vserver <SVM>
 ----
 +
-下列範例會停止目前正在處理資料的原始目的地SVM：
+以下範例停止目前正在提供資料的原始目的地 SVM：
 
 +
 [listing]

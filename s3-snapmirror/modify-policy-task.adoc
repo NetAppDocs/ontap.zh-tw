@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: s3-snapmirror/modify-policy-task.html 
 keywords: modify a mirror policy, snapmirror s3, snapmirror s3 policy, modify snapmirror s3 policy, change snapmirror policy, edit snapmirror policy, 
-summary: 當您想要調整 RPO 和節流值時，可以修改 S3 SnapMirror 原則。 
+summary: 使用 System Manager 或 CLI 修改 ONTAP SnapMirror S3 原則，以調整恢復點目標和節流值。 
 ---
 = 修改 ONTAP SnapMirror S3 原則
 :allow-uri-read: 
@@ -11,14 +11,14 @@ summary: 當您想要調整 RPO 和節流值時，可以修改 S3 SnapMirror 原
 
 
 [role="lead"]
-當您想要調整 RPO 和節流值時，可以修改 S3 SnapMirror 原則。
+修改 SnapMirror S3 原則以變更其恢復點目標（RPO）或限速（即複寫處理量的上限）。您可以使用 System Manager 或 ONTAP CLI 修改原則。
 
 [role="tabbed-block"]
 ====
 .系統管理員
 --
-. 按一下 * 保護 > 關係 * ，然後選取您要修改之關係的保護原則。
-. 按一下 image:icon_kabob.gif["功能表選項圖示"] 原則名稱旁的，然後按一下 * 編輯 * 。
+. 選取 *保護 > 關係*，然後選取您要修改之關係的保護原則。
+. 選取原則名稱旁的 image:icon_kabob.gif["功能表選項圖示"]，然後選取 *編輯*。
 
 
 --
@@ -29,8 +29,12 @@ summary: 當您想要調整 RPO 和節流值時，可以修改 S3 SnapMirror 原
 
 參數：
 
-* `-rpo`：指定恢復點目標的時間（以秒爲單位）。
-* `-throttle`：指定處理量 / 頻寬的上限（以千位元組 / 秒為單位）。
+* `-rpo`：指定恢復點目標的時間，以秒為單位。
+* `-throttle`：指定使用此原則的每個 SnapMirror S3 關係傳輸物件資料的平均速率上限（以千位元組/秒為單位）。預設值為 `unlimited`（0）。
++
+
+NOTE: SnapMirror S3 傳輸整個物件。ONTAP 在開始每次物件傳輸之前會檢查限速設定。限速設定不會限制已經在傳輸的物件的傳輸率，因此該傳輸可以使用所有可用頻寬。
+
 
 
 ....

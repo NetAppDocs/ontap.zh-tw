@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: snapmirror-active-sync/cluster-config-task.html 
 keywords: SM-BC, SMBC, cluster, peering, ONTAP, Mediator, ONTAP Cloud Mediator, initialize, snapmirror active sync 
-summary: 將ONTAP Mediator 或ONTAP Cloud Mediator 與SnapMirror主動同步結合使用時，必須先確保叢集配置正確。 
+summary: 在為 ONTAP Mediator 或 ONTAP Cloud Mediator 設定 SnapMirror 作用中同步之前，請設定對等 ONTAP 叢集、SVM、LUN 和 LIF。 
 ---
 = 為SnapMirror主動同步配置ONTAP集群
 :hardbreaks:
@@ -35,9 +35,9 @@ link:../smb-config/create-svms-data-access-task.html["建立SVM"]
 +
 link:../peering/create-intercluster-svm-peer-relationship-93-later-task.html["建立SVM對等關係"]
 
-. 您的 LUN 中存在磁碟區。
+. 您的 SAN 組態所需的 LUN 已存在。
 +
-link:../smb-config/create-volume-task.html["建立Volume"]
+link:../san-admin/provision-storage.html["配置SAN儲存設備"]
 
 . 對於 SAN 組態，在兩個叢集的每個節點上至少建立一個 SAN LIF（根據情況選擇 FC 或 iSCSI），或在主要叢集的每個節點上建立至少一個 NAS LIF（根據情況選擇 NFS 或 SMB），以便複寫到次要叢集。
 +
@@ -56,5 +56,5 @@ link:../smb-config/index.html["了解 SMB 組態"]
 +
 link:../san-admin/provision-storage.html["建立LUN並對應igroup"]
 
-. 重新掃描應用程式主機，以發現任何新的 LUN 或 Volume。
+. 重新掃描應用程式主機以發現任何新的 LUN 或 Volume。
 
