@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: snapmirror-active-sync/prerequisites-reference.html 
 keywords: SM-BC, SMBC, prerequisites, planning, software, hardware, licensing, protocols, network, snapmirror active sync 
-summary: 在規劃 SnapMirror 主動同步解決方案部署時、您應該考量幾項先決條件。 
+summary: 檢閱規劃 SnapMirror 作用中同步部署的硬體、軟體、授權、連網與傳輸協定先決條件。 
 ---
 = ONTAP SnapMirror主動同步的先決條件
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 在規劃 SnapMirror 主動同步解決方案部署時、您應該考�
 
 
 [role="lead"]
-規劃 SnapMirror 主動式同步部署時、請確保您符合各種硬體、軟體和系統組態需求。
+在規劃 SnapMirror 作用中同步部署時，請確認您符合硬體、軟體和系統組態需求。
 
 
 
@@ -22,7 +22,7 @@ summary: 在規劃 SnapMirror 主動同步解決方案部署時、您應該考�
 == 硬體
 
 .SAN 支援
-下表概述支援的 NetApp 叢集組態。
+下表列出支援的 NetApp 叢集組態。
 
 [cols="25,25,25,25"]
 |===
@@ -51,7 +51,7 @@ A 系列， C 系列
  a| 
 自動容錯移轉雙工（對稱主動/主動）、自動容錯移轉（非對稱主動/被動）
  a| 
-* 2（ONTAP 9.9.1 或更高版本
+* 2（ONTAP 9.9.1 或更高版本）
 * 4（ONTAP 9.16.1，採用對稱主動/主動組態）
 
 
@@ -70,7 +70,7 @@ ASA r2
 
 |===
 .NAS 支援
-下表概述支援的 NetApp 叢集組態。
+下表列出支援的 NetApp 叢集組態。
 
 [cols="25,25,25,25"]
 |===
@@ -99,7 +99,7 @@ AFX
 
 |===
 .跨平台複寫
-下表概述叢集類型之間的複寫功能。
+此表格列出叢集類型之間是否支援複寫。
 
 [cols="33,33,33"]
 |===
@@ -204,7 +204,7 @@ SnapMirror主動同步不支援以下 NVMe 協定：
 ** 非對稱主動 / 被動配置
 ** 一致性組大小的變化
 +
-使用 NVMe 傳輸協定搭配 SnapMirror 主動式同步時、您無法以不中斷營運的方式擴充或縮減一致性群組。使用 NVMe 傳輸協定搭配 SnapMirror 主動式同步時、一致性群組擴充和縮減作業會造成中斷。
+當您搭配 SnapMirror 主動同步使用 NVMe 通訊協定時，擴充或縮減一致性群組會造成中斷。
 
 ** 同一一致性組中的 LUN 和命名空間共存。
 
@@ -226,7 +226,7 @@ NFSv3 及更高版本支援無中斷容錯移轉。
 
 
 
-NAS 叢集要求主要叢集和次要叢集使用相同的 IP 位址和協定組態，以實現無中斷容錯移轉。由於 SVM 可以設定相同的 IP 位址和協定，因此 SnapMirror 主動同步支援 SVM 層級的 NAS 組態；但是，次要 SVM 將保持休眠狀態（不運作），因為 LIF 必須保持關閉狀態，直到發生容錯移轉，以防止與主要 SVM 發生 IP 位址衝突。
+NAS 叢集要求主要和次要叢集使用相同的 IP 位址和協定組態，以實現無中斷容錯移轉。由於 SVM 可以設定相同的 IP 位址和協定，因此 SnapMirror 作用中同步支援在 SVM 層級的 NAS 組態。但是，次要 SVM 會保持休眠狀態（不運作），因為其 LIF 必須保持關閉狀態，直到發生容錯移轉為止，這可避免與主要 SVM 發生 IP 位址衝突。
 
 
 
@@ -242,7 +242,7 @@ SnapMirror主動同步需要使用預設 IP 空間來建立叢集對等關係。
 [[ntfs-security-style]]
 == NTFS安全型態
 
-SAN 的 SnapMirror 主動同步 Volume 上*不*支援 NTFS 安全樣式。NAS 的 SnapMirror 主動同步支援 NTFS 安全樣式。
+SAN 的 SnapMirror 作用中同步 Volume *不*支援 NTFS 安全樣式。NAS 的 SnapMirror 作用中同步支援 NTFS 安全樣式。
 
 
 
@@ -262,8 +262,8 @@ SAN 的 SnapMirror 主動同步 Volume 上*不*支援 NTFS 安全樣式。NAS �
 [[other-prerequisites]]
 == 其他先決條件
 
-* 在 ONTAP 9.15.1 之前的版本中，讀寫目的地 Volume（在非對稱主動被動式中從 DP 轉換為讀寫的 Volume）不支援 SnapMirror 主動同步關係。若要使用讀寫 Volume，必須先建立 Volume 層級的 SnapMirror 關係（非同步或同步），再刪除該關係，以將其轉換為 DP Volume。如需詳細資訊，請參閱 link:convert-active-sync-task.html["將現有的 SnapMirror 關係轉換成 SnapMirror 主動同步"]。
-* 使用SnapMirror主動同步的儲存虛擬機器無法以客戶端電腦加入 Active Directory。
+* 在 ONTAP 9.15.1 之前的版本中，讀寫目的地 Volume（在非對稱主動被動式中從 DP 轉換為讀寫的 Volume）不支援 SnapMirror 作用中同步關係。在您可以使用讀寫 Volume 之前，必須先將其轉換為 DP Volume，方法是建立 Volume 層級的 SnapMirror 關係（非同步或同步），然後刪除該關係。如需詳細資訊，請參閱 link:convert-active-sync-task.html["將現有的 SnapMirror 關係轉換成 SnapMirror 主動同步"]。
+* 使用適用於 SAN 的 SnapMirror 作用中同步的儲存 VM 無法做為用戶端電腦加入 Active Directory。
 
 
 
